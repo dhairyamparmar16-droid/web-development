@@ -1,0 +1,11 @@
+.container{
+    border: 3px solid black
+}
+
+.row{
+    border: 2px solid darkblue;
+}
+
+.col{
+    border:  1px solid  brown ;
+}
