@@ -1,0 +1,20 @@
+.container{
+    border: 5px solid black;
+}
+
+.row{
+    border: 5px solid greenyellow;
+   
+}
+
+.col-8,.col-sm-3,.col-sm-5,.col-sm-4,.col-md-2,.col-md-6,.col-lg-4{
+    border: 5px solid darkblue;
+    background-color: rgb(255, 30, 184);
+}
+
+.col-md-2,.col-md-6{
+    background-color: gold;
+}
+.col-lg-4{
+    background-color: chocolate;
+}
