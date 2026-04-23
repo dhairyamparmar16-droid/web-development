@@ -1,0 +1,212 @@
+/* ───────────── GOOGLE FONTS ───────────── */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&family=Syne:wght@700;800&display=swap');
+
+/* ───────────── DESIGN TOKENS ───────────── */
+:root {
+  /* Primary palette — dark luxury */
+  --clr-primary-1: #0a0a0f;
+  --clr-primary-2: #111118;
+  --clr-primary-3: #1a1a24;
+
+  /* Accent */
+  --accent-1: #00C9FF;
+  --accent-2: #92FE9D;
+
+  /* Gradients */
+  --grad-primary: linear-gradient(135deg, #0a0a0f, #111118, #1a1a24);
+  --grad-accent: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+  --grad-hero: linear-gradient(135deg, #0a0a0f 0%, #0d1520 40%, #0f1a2a 70%, #0a0a0f 100%);
+
+  /* Surfaces */
+  --card-bg: rgba(255, 255, 255, 0.04);
+  --card-glass: rgba(255, 255, 255, 0.06);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --surface-1: #111118;
+  --surface-2: #16161f;
+  --surface-3: #1e1e2a;
+
+  /* Text */
+  --txt-primary: #f0f0f5;
+  --txt-secondary: rgba(255, 255, 255, 0.55);
+  --txt-muted: rgba(255, 255, 255, 0.35);
+
+  /* Status */
+  --success: #10B981;
+  --danger: #EF4444;
+  --warning: #F59E0B;
+  --price: #00C9FF;
+
+  /* Footer */
+  --footer-bg: #06060a;
+
+  /* Shadows */
+  --shadow-card: 0 8px 32px rgba(0, 201, 255, 0.08);
+  --shadow-hover: 0 16px 48px rgba(0, 201, 255, 0.15);
+  --shadow-glow: 0 0 60px rgba(0, 201, 255, 0.12);
+
+  /* Radii */
+  --radius-card: 16px;
+  --radius-btn: 12px;
+  --radius-hero: 24px;
+  --radius-pill: 999px;
+
+  /* Layout */
+  --max-w: 1280px;
+  --section-py: 100px;
+
+  /* Transitions */
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Fonts */
+  --font-head: 'Plus Jakarta Sans', 'Syne', sans-serif;
+  --font-body: 'Inter', sans-serif;
+
+  /* Z-index */
+  --z-navbar: 1000;
+  --z-modal: 1500;
+}
+
+/* ───────────── RESET ───────────── */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--txt-primary);
+  line-height: 1.6;
+  overflow-x: hidden;
+  background: var(--clr-primary-1);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  font-family: inherit;
+}
+
+/* ───────────── TYPOGRAPHY ───────────── */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-head);
+  line-height: 1.15;
+  color: var(--txt-primary);
+}
+
+/* ───────────── UTILITIES ───────────── */
+.container {
+  width: 100%;
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.gradient-text {
+  background: var(--grad-accent);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ───────────── SCROLLBAR ───────────── */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--clr-primary-1);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* ───────────── GLOBAL ANIMATIONS ───────────── */
+@keyframes fadeDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(1.4); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-10px) scale(1.02); }
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(8px); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(0, 201, 255, 0.15); }
+  50% { box-shadow: 0 0 40px rgba(0, 201, 255, 0.3); }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(30px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* ───────────── ACCESSIBILITY ───────────── */
+*:focus-visible {
+  outline: 2px solid var(--accent-1);
+  outline-offset: 2px;
+}
+
+/* ───────────── RESPONSIVE ───────────── */
+@media (max-width: 640px) {
+  .container {
+    padding: 0 16px;
+  }
+}
